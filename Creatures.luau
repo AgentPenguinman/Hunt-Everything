@@ -1,0 +1,48 @@
+--!strict
+-- Three playable Verdant Reach encounters across Common, Uncommon, and Rare.
+return table.freeze({
+	Mossling = table.freeze({
+		Id = "Mossling", DisplayName = "Mossling", Rarity = "Common",
+		RegionId = "VerdantReach", BehaviorId = "SkittishGrazer",
+		ResearchClues = {"BentFern", "SoftHoofprints"},
+		Weaknesses = {"HeavyImpact"}, Resistances = {},
+		MaxHealth = 60, CaptureThreshold = 20,
+		AttackStyle = "Leap", AttackWindup = 1.15, AttackDamage = 18,
+		AttackRecovery = 0.65, AttackCooldown = 2.2,
+		RewardMaterial = "FernLeaf", RewardCount = 2, RewardCrowns = 20, RewardInsight = 5,
+		CaptureWindow = 0.30,
+	}),
+	Pebbleback = table.freeze({
+		Id = "Pebbleback", DisplayName = "Pebbleback", Rarity = "Common",
+		RegionId = "VerdantReach", BehaviorId = "ArmoredRoller",
+		ResearchClues = {"ScoredRiverStone", "ShellImprint"},
+		Weaknesses = {"SideStrike"}, Resistances = {"FrontalLightAttack"},
+		MaxHealth = 90, CaptureThreshold = 28,
+		AttackStyle = "Roll", AttackWindup = 1.2, AttackDamage = 20,
+		AttackRecovery = 0.75, AttackCooldown = 2.35,
+		RewardMaterial = "RiverStone", RewardCount = 2, RewardCrowns = 22, RewardInsight = 5,
+		CaptureWindow = 0.28,
+	}),
+	Bramblejaw = table.freeze({
+		Id = "Bramblejaw", DisplayName = "Bramblejaw", Rarity = "Uncommon",
+		RegionId = "VerdantReach", BehaviorId = "ThicketGuardian",
+		ResearchClues = {"ThornScuffs", "BarkScrapes"},
+		Weaknesses = {"HeavyImpact"}, Resistances = {"FrontalLightAttack"},
+		MaxHealth = 80, CaptureThreshold = 30,
+		AttackStyle = "ThornSweep", AttackWindup = 1.45, AttackDamage = 22,
+		AttackRecovery = 0.82, AttackCooldown = 2.55,
+		RewardMaterial = "ThornScale", RewardCount = 2, RewardCrowns = 35, RewardInsight = 8,
+		CaptureWindow = 0.24,
+	}),
+	Cinderkit = table.freeze({
+		Id = "Cinderkit", DisplayName = "Cinderkit", Rarity = "Rare",
+		RegionId = "VerdantReach", BehaviorId = "WarmstoneDash",
+		ResearchClues = {"EmberMarks", "WarmstoneScorch"},
+		Weaknesses = {"HeavyImpact"}, Resistances = {"FrontalLightAttack"},
+		MaxHealth = 110, CaptureThreshold = 60,
+		AttackStyle = "EmberDash", AttackWindup = 0.95, AttackDamage = 16,
+		AttackRecovery = 0.55, AttackCooldown = 1.9,
+		RewardMaterial = "Emberglass", RewardCount = 1, RewardCrowns = 60, RewardInsight = 14,
+		CaptureWindow = 0.18,
+	}),
+})
