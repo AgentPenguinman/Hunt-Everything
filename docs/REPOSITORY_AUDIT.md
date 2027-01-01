@@ -98,3 +98,19 @@ This is a provisional dependency map, not a claim that the live Studio place alr
 - [ ] Verify ServerStorage.HuntAssets contents and PrimaryParts.
 - [ ] Run a Studio playtest and inspect Output for missing module errors.
 - [ ] Test combat, capture, habitat placement, profile load/save, and respawn.
+
+
+## 7. Static implementation findings (2027-01-01)
+
+The detailed findings and prioritized plan are in [docs/IMPLEMENTATION_GAP_ANALYSIS.md](IMPLEMENTATION_GAP_ANALYSIS.md). Key confirmed findings:
+
+- The checked-in server wrapper calls the parent module's `Start()`; `init.luau` starts only the Combat and CaptureInput groups. No checked-in file invokes `Bootstrap.legacy.luau`, which is the only source that starts ProfileService, EncounterShell, HabitatService, and CaptureService. An additional Studio-only startup script may exist, so this must be checked in Explorer before changing entry points.
+- `init.luau` calls `RunService:BindToSimulation()`. Roblox documents this binding as requiring `Workspace.UseFixedSimulation`; the repository does not set it and contains no place file to verify the setting.
+- The code defines four creatures, one region, one weapon, one capture device, and four materials. Pebbleback is defined but omitted from the region encounter list; the GDD roster uses Emberkit while the code uses Cinderkit.
+- Creature BehaviorId/AttackStyle/Weaknesses/Resistances are not implemented as distinct combat behavior. EncounterShell assigns the same HeavyImpact weakness to each spawned creature.
+- Capture is a two-press timing prototype. There is no checked-in client listener for CaptureRemote messages, capsule projectile, or capture challenge UI.
+- Habitat is limited to four global plots with four fixed display slots each; income and expansion are absent.
+- Persistence has a useful UpdateAsync/lease/autosave foundation, but PlayerRemoving clears the in-memory profile even when saveProfile fails.
+- The two GLTF exports are empty; required ServerStorage.HuntAssets models remain unverified.
+
+Static review only. No gameplay code was changed and no Studio/runtime tests were run.
