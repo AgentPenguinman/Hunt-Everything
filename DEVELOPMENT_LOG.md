@@ -52,3 +52,15 @@
 - Test results:
 - Known issues:
 - Next steps:
+
+
+## 2027-01-01 — Full static implementation audit
+
+- Audited the complete checked-in gameplay modules, data definitions, profile persistence modules, entry wrappers, and the SG/DP scene-generation files on `kodo-prep`.
+- Added `docs/IMPLEMENTATION_GAP_ANALYSIS.md` with confirmed blockers, persistence risks, design gaps, a proposed hierarchy, and a prioritized implementation plan.
+- Confirmed that `init.luau` starts only the Combat and CaptureInput groups; no checked-in file invokes `Bootstrap.legacy.luau`. Verify whether an additional startup Script exists in the live Studio place before changing entry points.
+- Confirmed that the source calls `RunService:BindToSimulation()`, which requires `Workspace.UseFixedSimulation`; the place setting is not available in this source-only repository.
+- Confirmed only four creature definitions, one region, one weapon, one capture device, and four materials. Distinct creature behavior, full hybrid capture UI, expandable habitat, income, upgrades, rebirth, and cooperative systems are not implemented in the checked-in source.
+- Identified persistence risk: PlayerRemoving clears the in-memory profile regardless of whether the release save succeeds.
+- No gameplay Luau files were modified. No Luau typecheck, Roblox Studio playtest, DataStore test, asset validation, or multiplayer test was performed.
+- `main` remains untouched; all documentation updates target `kodo-prep`.
