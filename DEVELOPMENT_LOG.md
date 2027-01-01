@@ -64,3 +64,12 @@
 - Identified persistence risk: PlayerRemoving clears the in-memory profile regardless of whether the release save succeeds.
 - No gameplay Luau files were modified. No Luau typecheck, Roblox Studio playtest, DataStore test, asset validation, or multiplayer test was performed.
 - `main` remains untouched; all documentation updates target `kodo-prep`.
+
+
+## Complete static repository audit — 2027-01-01
+- Completed full-file review of all tracked Luau modules on `kodo-prep`, including gameplay, capture, encounter, habitat, profile persistence/schema, item/region/creature definitions, and the SG/DP scene-generation helpers.
+- Added `docs/COMPLETE_STATIC_AUDIT.md` with the full inventory, confirmed integration blockers, gameplay defects, persistence risks, design gaps, priorities, and runtime verification limits.
+- Confirmed the Save release path does not show the previously suspected false-success-on-lease-loss behavior: UpdateAsync returning nil cancels the write and returns no updated value. The confirmed data-loss risk is that PlayerRemoving clears the in-memory profile after a failed release save.
+- Additional findings: capture can consume a capsule before collection-capacity validation; CaptureService ignores habitat placement failure; Combat can damage a creature during another player's capture lock; all spawned creatures receive the same HeavyImpact weakness; the encounter list is a shared three-species clue prototype; habitat is four global plots with four display slots each; scene-generation helpers are not integrated with gameplay modules.
+- No gameplay source was changed. No Luau compiler/typecheck, Roblox Studio playtest, live DataStore test, or asset validation was performed. Runtime hierarchy/settings remain unverified.
+- `main` remains untouched; audit documentation is committed only to `kodo-prep`.
